@@ -342,6 +342,27 @@ center (both proposed) and an Arizona copper mine (approved; first
 copper 2029). Feed note: seven Adzuna queries were re-run once, two
 returned nothing; the row is published as pulled.
 
+NOV 22 2026 RULES (first applied to the 2026-11-22 row)
+FEED NOTE: Workday direct rows short this week: rate-limited. The three
+direct career-site pulls answered HTTP 429 in the pull and on two single
+re-runs; this lowers one large oilfield-services employer in
+top_employers (78, was 101) and one oil major's rows. Read those as a
+feed gap, not a hiring change.
+A recruiting platform that posted 102 rows under its own name is treated
+as staffing: out of top_employers and every sample, still on the board
+and in the row and state counts. An estimate whose low equals its high
+and is under $10,000 is nulled to "See listing". A job board's own name
+in the employer field is an aggregator row: out of the pay samples,
+six_figure_posted and top_employers. Five more staffing names are out of
+every sample. Instructor, project manager and inspector titles are out
+of the pay samples and six_figure_posted. One employer's rows filed in
+the wrong state are re-filed. One hand-verified row was added with the
+pay the employer prints on its own page. These lowered six_figure_posted
+(14) and raised the mechanic and HVAC floors on this row.
+buildout_projects gains six projects (28): data center campuses in South
+Carolina, Texas (two), Indiana and Louisiana, and a proposed Kentucky
+gas plant. Figures nobody published are null.
+
 CADENCE
 Rows are appended per pipeline run, not strictly one per calendar week --
 a single day can have multiple rows if the pipeline ran more than once

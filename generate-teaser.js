@@ -138,7 +138,7 @@ const html = `<!doctype html>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="color-scheme" content="dark" />
-<title>AIJOBSBOOM — Weekly Trade Board Snapshot</title>
+<title data-i18n="tt_teaser">AIJOBSBOOM — Weekly Trade Board Snapshot</title>
 <link rel="canonical" href="https://aijobsboom.com/teaser.html" />
 <meta name="description" content="Free weekly snapshot of the AIJOBSBOOM skilled-trades job board: trade counts, perk flags, and HOT picks. Full historical data available via the x402 API." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -338,7 +338,7 @@ ${flagChipsEs}
     <p style="margin-top:12px"><a href="https://aijobsboom.com">aijobsboom.com</a></p>
   </footer>
 </main>
-<script src="i18n.js?v=4"></script>
+<script src="i18n.js?v=8"></script>
 <script src="i18n-page.js?v=2"></script>
 </body>
 </html>
