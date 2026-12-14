@@ -135,6 +135,15 @@ const flagChipsEs = flags.map(([label, val]) =>
 const html = `<!doctype html>
 <html lang="en">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MTP81D7FCF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-MTP81D7FCF');
+</script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="color-scheme" content="dark" />
@@ -197,6 +206,17 @@ const html = `<!doctype html>
   .ajb-back{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--bone);text-decoration:none;
     border-bottom:2px solid var(--hivis);padding-bottom:1px;white-space:nowrap}
 </style>
+<!-- share preview -->
+<meta property="og:title" content="AIJOBSBOOM — Weekly Trade Board Snapshot" />
+<meta property="og:description" content="Free weekly snapshot of the AIJOBSBOOM skilled-trades job board: trade counts, perk flags, and HOT picks. Full historical data available via the x402 API." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://aijobsboom.com/teaser.html" />
+<meta property="og:image" content="https://aijobsboom.com/og-image.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="AIJOBSBOOM: oilfield, mining and data center jobs. Free for workers." />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://aijobsboom.com/og-image.jpg" />
 </head>
 <body>
 <header class="ajb-head">
@@ -213,7 +233,7 @@ const html = `<!doctype html>
 
   <section>
     <h2>The Board</h2>
-    <p class="headline"><b>${n(latest.rows_final)}</b> listings in this week's pull (from <b>${n(latest.rows_in)}</b> pulled, <b>${scrubTotal}</b> scrubbed for garbage, mismatched locations, or off-trade roles).</p>
+    <p class="headline"><b>${n(latest.rows_final)}</b> listings in this week's pull, served from <b>${n(latest.rows_in)}</b> pulled. <b>${scrubTotal}</b> of those were scrubbed as garbage, mismatched locations or off-trade roles; the rest fall out at later stages (deduplication, carried-row re-scrub and the staffing and multi-role rules).</p>
 ${latest.board_rows_rolling != null && latest.board_rows_rolling !== "" ? `    <p class="headline"><b>${n(latest.board_rows_rolling)}</b> on the rolling board</p>
 ` : ""}  </section>
 
@@ -279,7 +299,7 @@ ${flagChips}
 
   <section>
     <h2>La bolsa</h2>
-    <p class="headline"><b>${n(latest.rows_final)}</b> anuncios en la corrida de esta semana (de <b>${n(latest.rows_in)}</b> recolectados, <b>${scrubTotal}</b> descartados por basura, ubicaciones que no cuadran o puestos que no son de oficio).</p>
+    <p class="headline"><b>${n(latest.rows_final)}</b> anuncios servidos en el conteo de esta semana, de <b>${n(latest.rows_in)}</b> recolectados. <b>${scrubTotal}</b> se descartaron por basura, ubicaciones que no cuadran o puestos que no son de oficio; el resto se cae en etapas posteriores (deduplicación, re-filtrado de filas arrastradas y las reglas de agencias y de puestos múltiples).</p>
 ${latest.board_rows_rolling != null && latest.board_rows_rolling !== "" ? `    <p class="headline"><b>${n(latest.board_rows_rolling)}</b> en el tablero acumulado</p>
 ` : ""}  </section>
 
@@ -298,7 +318,7 @@ ${flagChipsEs}
   </section>
 
   <footer>
-    <p>Esta página se genera sola con la última corrida y siempre es gratis. El historial, las series semanales y el acceso por programa (incluidas herramientas MCP para agentes) están disponibles por una tarifa pequeña por consulta con la <b>API x402 de AIJOBSBOOM</b>:</p>
+    <p>Esta página se genera sola con el último conteo y siempre es gratis. El historial, las series semanales y el acceso por programa (incluidas herramientas MCP para agentes) están disponibles por una tarifa pequeña por consulta con la <b>API x402 de AIJOBSBOOM</b>:</p>
     <p style="margin-top:8px">
       <code>GET /snapshot</code> — $0.01 USDC en Solana &nbsp;·&nbsp;
       <code>GET /series?weeks=N</code> — $0.10 USDC en Solana &nbsp;·&nbsp;

@@ -116,7 +116,7 @@ const ROWS = PARSED.rows
 // the outputSchema is embedded in both 402 bodies and the Bazaar listing,
 // which must stay byte-identical. The schema sets no additionalProperties,
 // so rows carrying these fields still validate. Documented in /methodology.
-const SCHEMA_UNADVERTISED_COLUMNS = new Set(["wage_median_by_trade", "corrected_from"]);
+const SCHEMA_UNADVERTISED_COLUMNS = new Set(["wage_median_by_trade", "corrected_from", "series_steps"]);
 
 // Columns whose cells are JSON-encoded strings (quoted in the CSV), not
 // numbers. Everything else besides `date` is numeric or null.
@@ -362,6 +362,79 @@ pay the employer prints on its own page. These lowered six_figure_posted
 buildout_projects gains six projects (28): data center campuses in South
 Carolina, Texas (two), Indiana and Louisiana, and a proposed Kentucky
 gas plant. Figures nobody published are null.
+
+NOV 29 2026 RULES (first applied to the 2026-11-29 row)
+Energy Job Shop rows now carry the posting's own title, read once from
+the posting page after the pull (the feed sends category tags instead);
+a row whose page cannot be read is out of the pay samples and
+six_figure_posted. A title now counts as electrician when it says
+electrician or wireman, or "electrical" with journeyman, journeyperson,
+apprentice, foreman, tech, technician or mechanic; "electrical" with
+engineer, designer, estimator, project manager, planner, coordinator or
+inspector does not, nor does "electrical" in an equipment name
+(electrical submersible pump, generator, motor), nor do assembly titles
+(factory work; mechanic already followed this rule). IT and information-
+technology titles stay only as technician roles tied to an industrial
+site; office IT support titles are removed. Non-trade rows are removed
+across the board: rideshare driving, food service, janitorial, security
+officers, clinical roles, cultural resources and food or consumer-goods
+plant operators. A flagged trade row stays only when the work is at a
+site in our lanes (data center, power, grid, mine, refinery, pipeline,
+terminal, fab), whatever the employer, judged from the title and the
+employer only; the row's lane is never used, because the lane comes from
+the search, not the listing. Camp kitchen and support work at
+remote industrial sites stays, labelled, never a trade and out of the pay
+samples. Lineman stays its own
+trade. A new last column, series_steps, marks on the row itself which
+series changed counting rules there; it is empty on other rows and is
+not part of the 402 schema. SERIES STEP: the
+electrician total is about a quarter higher at this row on the same
+pull (tested on the 2026-11-22 pull: 206 as served, 205 after item 34,
+264 after item 35); the electrician pay
+sample grows slightly; the other trade totals, six_figure_posted and
+top_employers are effectively unchanged. Earlier rows are not restated.
+FEED NOTE (2026-11-29 row): one of the three Workday career sites was
+rate-limited on every try, so Workday direct rows are short this week
+(28 against 58 on the 2026-11-22 row). Every Energy Job Shop title was
+read. The row was re-processed once before it was served.
+
+DEC 6 2026 RULES (first applied to the 2026-12-06 row)
+Electrician word list, additive: every Nov 29 marker and exclusion is
+kept. "Electrical" with helper or installer now counts as electrician;
+"electrical" with drafter, director, sales, analyst or any manager
+title does not. Measured before it was applied: no row changes on the
+2026-11-29 pull, three rows join on the 2026-11-22 pull, pay samples
+unchanged. No series step.
+BUILDOUT CORRECTION: no buildout count was taken on 2026-11-29. The
+2026-11-29 row repeated the 2026-11-22 buildout_projects column. A
+correction row for 2026-11-29 (corrected_from) says so; it carries the
+same data. Do not compute a week-over-week buildout change to or from
+2026-11-29. The 2026-12-06 row has 30 projects: the 28 of 2026-11-22
+after a source review (Dec 1) plus one new project in North Dakota and
+one row for Colossus 2 in Memphis, Tennessee (operating). "IT power"
+(computing hardware only, no cooling) is a third megawatt unit: the one
+figure we hold is an outside estimate and is NOT in this column, so mw
+and planned_mw are null for Memphis.
+FEED NOTE (2026-12-06 row): four Adzuna oilfield queries failed and were
+asked again once; two returned no rows. One Workday career site was
+rate-limited on every try for the third week and another returned no
+usable US rows, so Workday direct rows are short (17). Every Energy Job
+Shop title was read.
+
+DEC 13 2026 (2026-12-13 row): no counting rule changed.
+BUILDOUT: 30 projects from a snapshot taken on 2026-12-13; every
+row's source page was re-read that day. Three changes, each on a
+primary source: one mine's capital cost raised from $2.93B to $3.83B
+(company SEC filing), one mine moved to under construction
+(groundbreaking Dec 8), one land sale's chosen buyer named (status
+unchanged). The buildout cell of this row was filled from that
+snapshot before the row was served.
+FEED NOTE (2026-12-13 row): one Workday career site was rate-limited
+on every try for the fourth week and another returned no usable US
+rows, so Workday direct rows are short (16). Energy Job Shop posting
+pages were not read this week: 80 of 167 of its rows keep the feed's
+category tags as the title; they count in trades on that title and
+are out of every pay sample and the six-figure count.
 
 CADENCE
 Rows are appended per pipeline run, not strictly one per calendar week --
